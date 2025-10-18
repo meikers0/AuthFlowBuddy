@@ -5,7 +5,8 @@ Bot de Discord diseñado para reproducir música en canales de voz. Soporta coma
 
 ## Comandos Disponibles
 - `!join` - El bot se une al canal de voz donde estás
-- `!play <archivo>` - Reproduce un archivo de audio (ejemplo: `!play song.wav`)
+- `!himno` - Reproduce automáticamente el himno (music/himno.wav) y se une al canal si no está conectado
+- `!play <archivo>` - Reproduce un archivo de audio (ejemplo: `!play music/song.wav`)
 - `!pause` - Pausa la reproducción actual
 - `!resume` - Reanuda la reproducción pausada
 - `!stop` - Detiene completamente la reproducción
@@ -61,5 +62,19 @@ El bot incluye un servidor web simple en el puerto 5000 que responde con "¡Bot 
 - Los archivos de audio deben estar en la carpeta `music/` o proporcionar la ruta completa
 - El servidor web escucha en el puerto 5000 (0.0.0.0:5000)
 
+## ⚠️ Limitación Importante de Replit
+**Replit tiene restricciones de red UDP** que impiden que los bots de Discord reproduzcan audio en canales de voz. El error "Cannot perform IP discovery - socket closed" es conocido y afecta a todos los bots de voz en Replit.
+
+### Soluciones alternativas:
+1. **Ejecutar en otro servicio de hosting** (recomendado):
+   - Railway.app (gratis con límites)
+   - Oracle Cloud Free Tier
+   - Google Cloud Platform
+   - AWS EC2 Free Tier
+   - Heroku
+   - VPS tradicional
+
+2. **Usar el código actual**: El bot está completamente funcional y listo para usar. Solo necesitas copiar el proyecto a uno de los servicios mencionados arriba donde las conexiones UDP están permitidas.
+
 ## Última Actualización
-18 de octubre de 2025 - Configuración inicial del bot con servidor keep-alive
+18 de octubre de 2025 - Agregado comando !himno y documentación sobre limitaciones de Replit

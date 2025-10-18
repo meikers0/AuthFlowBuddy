@@ -85,6 +85,35 @@ client.on('messageCreate', async message => {
         }
     }
 
+    if (command === 'himno') {
+        if (!message.member.voice.channel) {
+            return message.reply('¡Debes estar en un canal de voz para que pueda reproducir el himno!');
+        }
+
+        try {
+            if (!connection) {
+                connection = joinVoiceChannel({
+                    channelId: message.member.voice.channel.id,
+                    guildId: message.guild.id,
+                    adapterCreator: message.guild.voiceAdapterCreator,
+                });
+                connection.subscribe(player);
+                console.log('Bot conectado al canal de voz para reproducir himno.');
+            }
+
+            const resource = createAudioResource('music/himno.wav', {
+                inlineVolume: true,
+            });
+            player.play(resource);
+            message.reply('🎵 ¡Reproduciendo el himno!');
+            console.log('Reproduciendo himno.wav');
+
+        } catch (error) {
+            console.error('Error reproduciendo himno:', error);
+            message.reply('Hubo un error al reproducir el himno. Verifica que el archivo music/himno.wav exista.');
+        }
+    }
+
     if (command === 'pause') {
         if (player.state.status === AudioPlayerStatus.Playing) {
             player.pause();
