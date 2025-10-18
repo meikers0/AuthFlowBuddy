@@ -47,11 +47,19 @@ En la configuración del bot, activa:
 - `@discordjs/voice` - Módulo para funcionalidad de voz
 - `ffmpeg-static` - FFmpeg para procesamiento de audio
 - `opusscript` - Codec Opus para streaming de audio
+- `express` - Servidor web para mantener el bot activo
+
+## Servidor Web Keep-Alive
+El bot incluye un servidor web simple en el puerto 5000 que responde con "¡Bot está online!" cuando se accede a la URL raíz. Esto sirve para:
+- Verificar que el bot está funcionando
+- Mantener el bot activo usando servicios como Uptime Robot o cron-job.org
+- Para mantener el bot 24/7, puedes configurar Uptime Robot para hacer ping a tu URL de Replit cada 5 minutos
 
 ## Notas Técnicas
 - Los archivos de audio deben estar en formato WAV o compatible con FFmpeg
 - El bot se mantiene ejecutándose continuamente cuando está desplegado
-- Los archivos de audio deben estar en la misma carpeta que index.js o proporcionar la ruta completa
+- Los archivos de audio deben estar en la carpeta `music/` o proporcionar la ruta completa
+- El servidor web escucha en el puerto 5000 (0.0.0.0:5000)
 
 ## Última Actualización
-18 de octubre de 2025 - Configuración inicial del bot
+18 de octubre de 2025 - Configuración inicial del bot con servidor keep-alive

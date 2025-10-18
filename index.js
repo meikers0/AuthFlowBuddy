@@ -126,3 +126,15 @@ client.on('messageCreate', async message => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 5000;
+
+app.get('/', (req, res) => {
+    res.send('¡Bot está online!');
+});
+
+app.listen(port, '0.0.0.0', () => {
+    console.log(`Servidor web escuchando en el puerto ${port}`);
+});
